@@ -87,7 +87,7 @@ actor_rollout_ref:
     disable_log_stats: False
     enforce_eager: False
     free_cache_engine: False
-    n: 8 #16
+    n: 8
     min_n: 4 # at least 4 responses should be valid for each prompt, otherwise we will skip it. Invalid ones include those which are over long.
     val_kwargs:
       # sampling parameters for validation
@@ -129,35 +129,3 @@ algorithm:
 agent:
   tool_use: True
   max_turns: 5
-
-# prompt without tool:
-# Solve the following problem in a step-by-step manner, presenting the final solution enclosed within \boxed{}. You may employ Python code to augment your reasoning process. \no_think
-
-# Guidelines:
-# 1. All code should be enclosed within ```python``` blocks. By default, Python code is not executed immediately for efficiency, and you can assume the code has been executed. Then use variable names to continue reasoning, alternating flexibly between Python-based and textual reasoning as needed.
-# 2. When immediate execution of code is required, follow the code block with a <tool_call> tag. This will terminate your response, and all previously unexecuted code blocks (excluding those already executed) will be concatenated into a complete script (including necessary imports) and return the terminal output in the following format:
-# <tool_call>
-# Code execution result: [terminal output]
-# </tool_call>
-# 3. You need to use `print()` to output intermediate results. Do not fabricate the outputs of code.
-# 4. Use the <tool_call> tag only after code blocks that require immediate results. However, remember to include the <tool_call> tag; otherwise, the code will not be executed.
-
-# For example:
-#   step 1: ...(reasoning steps)
-#   step 2:
-#   ```python
-#   ...(code to compute var1)
-#   ```
-#   step 3: ...(reasoning steps)
-#   step 4:
-#   ```python
-#   ...(code to compute var2)
-#   final_result = var1 + var2
-#   print("final_result:", final_result)
-#   ```
-#   <tool_call>
-#   Code execution result: final_result: xx
-#   </tool_call>
-#   So the final answer is \\boxed{xx}.
-
-# User Question:
